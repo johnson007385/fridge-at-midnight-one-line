@@ -35,6 +35,7 @@ def main() -> None:
     assert ENTRY == ENTRY.strip(), "no edge whitespace"
     assert "\n" not in ENTRY and "\r" not in ENTRY, "one line only"
     assert ENTRY.strip(), "not only whitespace"
+    assert ENTRY.endswith(".") and ENTRY.count(".") == 1, "one sentence"
 
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
